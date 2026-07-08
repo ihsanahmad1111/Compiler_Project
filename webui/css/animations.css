@@ -1,0 +1,89 @@
+.preview-shell iframe {
+  opacity: 0.84;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.preview-shell iframe.preview-fade-in {
+  animation: previewFadeIn 260ms ease;
+  opacity: 1;
+}
+
+@keyframes previewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.compile-loader {
+  position: absolute;
+  inset: 12px;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  border-radius: 8px;
+  background: rgba(7, 11, 20, 0.72);
+  color: #dbeafe;
+  font-weight: 750;
+}
+
+.compile-loader[hidden] {
+  display: none;
+}
+
+.spinner,
+.button-loader {
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(255, 255, 255, 0.24);
+  border-top-color: var(--accent);
+  border-radius: 999px;
+  animation: spin 850ms linear infinite;
+}
+
+.button-loader {
+  display: none;
+  width: 15px;
+  height: 15px;
+  border-width: 2px;
+  border-top-color: #03111d;
+}
+
+.button-primary.is-loading .button-loader {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-banner:not([hidden]) {
+  animation: errorSlideDown 220ms ease;
+}
+
+@keyframes errorSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.button-primary:hover:not(:disabled) {
+  box-shadow: 0 0 26px rgba(55, 213, 255, 0.32);
+  transform: translateY(-1px) scale(1.01);
+}
+
+.button-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}

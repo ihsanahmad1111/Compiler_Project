@@ -1,0 +1,81 @@
+# MarkPresent Feature Demo
+
+- Multiple slides are separated with the slide divider
+- Bullet lists support indentation
+  - Nested item level two
+    - Nested item level three
+- Code blocks keep their language tag
+
+```python
+def greet(name):
+    return f"Hello, {name}"
+
+print(greet("MarkPresent"))
+```
+
+??note
+Opening speaker note: explain that this first slide demonstrates headings,
+nested bullets, fenced code blocks, and notes.
+
+---slide---
+
+::layout:title-content::
+
+# Title Content Layout
+
+- Layout directives use the ::layout:name:: syntax
+- This slide uses title-content
+  - Content can still include nested bullets
+  - Notes remain separate from visible slide content
+
+```js
+const slides = document.querySelectorAll("section.slide");
+console.log(`Loaded ${slides.length} slides`);
+```
+
+??note
+Mention that the semantic analyzer validates known layout names and code
+languages before files are written.
+
+---slide---
+
+::layout:two-column::
+
+# Two Column Layout Directive
+
+- The CSS generator emits rules for the two-column layout
+  - Left column content can be modeled by later layout work
+  - Right column content can be modeled by later layout work
+- The current compiler keeps the directive in the output as a comment
+
+```css
+.markpresent-deck .slide {
+  display: block;
+}
+```
+
+??note
+This slide showcases another supported layout key while staying inside the
+current AST and renderer capabilities.
+
+---slide---
+
+::layout:full-image::
+
+# Full Image Layout Directive
+
+- This final slide demonstrates another recognized layout directive
+- It also verifies that several slides compile into one deck
+  - Navigation should move forward and backward
+  - The slide counter should update
+  - Speaker notes should toggle with the Notes button
+
+```html
+<section class="slide" data-slide-index="3">
+  <h1>Rendered by MarkPresent</h1>
+</section>
+```
+
+??note
+Final speaker note: use arrow keys, click navigation, or the footer buttons to
+verify the browser interface.

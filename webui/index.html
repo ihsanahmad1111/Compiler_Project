@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MarkPresent Web UI</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' http://localhost:8000; font-src 'self' https://cdnjs.cloudflare.com;">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body>
+  <nav class="app-nav">
+    <a class="brand" href="/" aria-label="MarkPresent home">
+      <img src="/assets/logo.svg" alt="" />
+      <span>MarkPresent</span>
+    </a>
+    <div class="nav-actions">
+      <button id="load-example" class="button button-secondary" type="button">Load Example</button>
+      <button id="download-deck" class="button button-secondary" type="button" disabled title="Download the generated presentation as a .pptx PowerPoint file">Download PPTX</button>
+      <button id="compile" class="button button-primary" type="button">
+        <span class="button-label">Compile</span>
+        <span class="button-loader" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="workspace">
+    <section class="panel editor-panel" aria-label="MarkPresent source editor">
+      <header class="panel-header">
+        <div>
+          <h1>Source</h1>
+          <p>Write MarkPresent markdown and compile it into a slide deck.</p>
+        </div>
+        <span class="file-pill">demo1.mdp</span>
+      </header>
+      <textarea id="source"># MarkPresent Demo
+
+- Write markdown
+- Click Compile
+  - Nested bullets work too
+
+```python
+print("Hello from the web UI")
+```
+
+??note
+Speaker notes compile into the deck.
+
+---slide---
+
+::layout:title-content::
+
+# Second Slide
+
+- Served from FastAPI
+- Compiled by /compile</textarea>
+      <div id="error" class="error-banner" role="alert" aria-live="polite" hidden></div>
+    </section>
+
+    <div id="divider" class="split-divider" role="separator" aria-orientation="vertical" aria-label="Resize editor and preview panes"></div>
+
+    <section class="panel preview-panel" aria-label="Compiled slide preview">
+      <header class="panel-header">
+        <div>
+          <h2>Preview</h2>
+          <p>Generated HTML, CSS, and JavaScript render here.</p>
+        </div>
+        <div class="preview-actions">
+          <button id="viewer-prev" class="button icon-button" type="button" aria-label="Previous slide">Prev</button>
+          <button id="viewer-next" class="button icon-button" type="button" aria-label="Next slide">Next</button>
+          <span id="compile-status" class="status-pill">Idle</span>
+        </div>
+      </header>
+      <div class="preview-shell">
+        <div id="loader" class="compile-loader" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Compiling deck</span>
+        </div>
+        <iframe id="preview" title="Compiled slide deck preview"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    MarkPresent - Compiler Construction Semester Project
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/mode/overlay.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script type="module" src="/js/app.js?v=20260708"></script>
+</body>
+</html>

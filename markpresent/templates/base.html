@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="markpresent-deck" aria-live="polite">
+    {{slides}}
+  </main>
+  <footer class="mp-controls" aria-label="Presentation controls">
+    <button class="mp-button" type="button" data-action="prev" aria-label="Previous slide">Prev</button>
+    <span class="mp-counter" aria-label="Slide counter">1 / 1</span>
+    <button class="mp-button" type="button" data-action="next" aria-label="Next slide">Next</button>
+    <button class="mp-button" type="button" data-action="notes" aria-label="Toggle speaker notes">Notes</button>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

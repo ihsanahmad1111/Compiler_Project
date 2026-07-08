@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MarkPresent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="markpresent-deck" aria-live="polite">
+    <section class="slide" data-slide-index="0"><h1>MarkPresent Feature Demo</h1>
+<ul><li>Multiple slides are separated with the slide divider</li>
+<li>Bullet lists support indentation<ul><li>Nested item level two<ul><li>Nested item level three</li></ul></li></ul></li>
+<li>Code blocks keep their language tag</li></ul>
+<pre><code class="language-python">def greet(name):
+    return f&quot;Hello, {name}&quot;
+
+print(greet(&quot;MarkPresent&quot;))</code></pre><aside class="speaker-notes" aria-label="Speaker notes"><pre><code>Opening speaker note: explain that this first slide demonstrates headings,
+nested bullets, fenced code blocks, and notes.
+</code></pre></aside></section>
+<section class="slide layout-title-content" data-slide-index="1"><!-- layout directive: ::layout:title-content:: -->
+<h1>Title Content Layout</h1>
+<ul><li>Layout directives use the ::layout:name:: syntax</li>
+<li>This slide uses title-content<ul><li>Content can still include nested bullets</li>
+<li>Notes remain separate from visible slide content</li></ul></li></ul>
+<pre><code class="language-js">const slides = document.querySelectorAll(&quot;section.slide&quot;);
+console.log(`Loaded ${slides.length} slides`);</code></pre><aside class="speaker-notes" aria-label="Speaker notes"><pre><code>Mention that the semantic analyzer validates known layout names and code
+languages before files are written.
+</code></pre></aside></section>
+<section class="slide layout-two-column" data-slide-index="2"><!-- layout directive: ::layout:two-column:: -->
+<h1>Two Column Layout Directive</h1>
+<ul><li>The CSS generator emits rules for the two-column layout<ul><li>Left column content can be modeled by later layout work</li>
+<li>Right column content can be modeled by later layout work</li></ul></li>
+<li>The current compiler keeps the directive in the output as a comment</li></ul>
+<pre><code class="language-css">.markpresent-deck .slide {
+  display: block;
+}</code></pre><aside class="speaker-notes" aria-label="Speaker notes"><pre><code>This slide showcases another supported layout key while staying inside the
+current AST and renderer capabilities.
+</code></pre></aside></section>
+<section class="slide layout-full-image" data-slide-index="3"><!-- layout directive: ::layout:full-image:: -->
+<h1>Full Image Layout Directive</h1>
+<ul><li>This final slide demonstrates another recognized layout directive</li>
+<li>It also verifies that several slides compile into one deck<ul><li>Navigation should move forward and backward</li>
+<li>The slide counter should update</li>
+<li>Speaker notes should toggle with the Notes button</li></ul></li></ul>
+<pre><code class="language-html">&lt;section class=&quot;slide&quot; data-slide-index=&quot;3&quot;&gt;
+  &lt;h1&gt;Rendered by MarkPresent&lt;/h1&gt;
+&lt;/section&gt;</code></pre><aside class="speaker-notes" aria-label="Speaker notes"><pre><code>Final speaker note: use arrow keys, click navigation, or the footer buttons to
+verify the browser interface.
+</code></pre></aside></section>
+  </main>
+  <footer class="mp-controls" aria-label="Presentation controls">
+    <button class="mp-button" type="button" data-action="prev" aria-label="Previous slide">Prev</button>
+    <span class="mp-counter" aria-label="Slide counter">1 / 1</span>
+    <button class="mp-button" type="button" data-action="next" aria-label="Next slide">Next</button>
+    <button class="mp-button" type="button" data-action="notes" aria-label="Toggle speaker notes">Notes</button>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
