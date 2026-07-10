@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MarkPresent Web UI</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' http://localhost:8000; font-src 'self' https://cdnjs.cloudflare.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; font-src 'self' https://cdnjs.cloudflare.com;">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
   <link rel="stylesheet" href="/css/main.css" />
@@ -65,7 +65,7 @@ Speaker notes compile into the deck.
       <header class="panel-header">
         <div>
           <h2>Preview</h2>
-          <p>Generated HTML, CSS, and JavaScript render here.</p>
+          <p>Generated HTML, CSS, and Ja`vaScript render here.</p>
         </div>
         <div class="preview-actions">
           <button id="viewer-prev" class="button icon-button" type="button" aria-label="Previous slide">Prev</button>
